@@ -1,0 +1,19 @@
+{
+  "name": "strapi-plugin-icon-selector",
+  "version": "1.0.0",
+  "private": true,
+  "strapi": {
+    "name": "icon-selector",
+    "displayName": "Icon Selector",
+    "description": "Search and select SVG icons",
+    "kind": "plugin"
+  },
+  "exports": {
+    "./strapi-admin": {
+      "import": "./admin/src/index.js"
+    },
+    "./strapi-server": {
+      "require": "./server/src/index.js"
+    }
+  }
+}
