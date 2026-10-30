@@ -28,7 +28,7 @@ module.exports = ({ strapi }) => ({
       .filter((name) => name.toLowerCase().includes(query))
       .sort((left, right) => left.localeCompare(right))
       .slice(0, resultLimit)
-      .map((name) => ({ name }));
+      .map((name) => ({ name, url: getIconUrl(strapi, ctx, name) }));
 
     ctx.body = { data: icons };
   },
@@ -47,7 +47,7 @@ module.exports = ({ strapi }) => ({
 
     try {
       const svg = await fs.readFile(iconPath, 'utf8');
-      ctx.body = { data: { name, svg } };
+      ctx.body = { data: { name, svg, url: getIconUrl(strapi, ctx, name) } };
     } catch (error) {
       if (error.code === 'ENOENT') {
         return ctx.notFound('Icon not found.');
@@ -56,3 +56,8 @@ module.exports = ({ strapi }) => ({
     }
   },
 });
+
+const getIconUrl = (strapi, ctx, name) => {
+  const baseUrl = strapi.config.get('server.url') || ctx.origin;
+  return new URL(`/icons/${encodeURIComponent(name)}.svg`, baseUrl).toString();
+};
