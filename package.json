@@ -1,5 +1,5 @@
 {
-  "name": "strapi-plugin-icon-selector",
+  "name": "@darkcherrycreativeltd/strapi-plugin-icon-selector",
   "version": "1.0.0",
   "description": "A Strapi 5 custom field for searching and selecting SVG icons.",
   "keywords": [
@@ -56,5 +56,6 @@
       "require": "./server/src/index.js",
       "default": "./server/src/index.js"
     }
-  }
+  },
+  "license": "ISC"
 }
